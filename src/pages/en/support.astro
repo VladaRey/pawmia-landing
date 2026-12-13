@@ -1,0 +1,15 @@
+---
+import TextPage from '../../components/TextPage.astro';
+import { CONTACT_EMAIL } from '../../config';
+import { localePath } from '../../i18n';
+---
+
+<TextPage lang="en" page="support" title="Support" description="How to contact the Pawmia team and get help with the app.">
+  <p>A question, a bug or an idea? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> — we usually reply within [TODO] business days.</p>
+  <p>Please include your iPhone model, iOS version and a short description of what happened. A screenshot helps too.</p>
+  <h2>FAQ</h2>
+  <p>Answers to the most common questions are on the <a href={`${localePath('en')}#faq`}>home page</a>.</p>
+  <h2>Deleting your account</h2>
+  <p>[TODO: how to delete the account and data — in the app settings or by email].</p>
+  <p><strong>Pawmia does not replace a vet.</strong> If something is seriously wrong with your dog, go to a clinic right away.</p>
+</TextPage>

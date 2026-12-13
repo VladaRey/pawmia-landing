@@ -1,0 +1,15 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 36 } = Astro.props;
+---
+
+<svg width={size} height={size} viewBox="0 0 36 36" aria-hidden="true">
+  <rect width="36" height="36" rx="9" fill="#2563EB"></rect>
+  <ellipse cx="18" cy="22.5" rx="6.5" ry="5.5" fill="#1E293B"></ellipse>
+  <ellipse cx="10.5" cy="15" rx="2.6" ry="3.3" fill="#1E293B"></ellipse>
+  <ellipse cx="15.2" cy="10.8" rx="2.6" ry="3.3" fill="#1E293B"></ellipse>
+  <ellipse cx="20.8" cy="10.8" rx="2.6" ry="3.3" fill="#FFFFFF"></ellipse>
+  <ellipse cx="25.5" cy="15" rx="2.6" ry="3.3" fill="#1E293B"></ellipse>
+</svg>

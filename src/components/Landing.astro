@@ -1,0 +1,367 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import StoreButton from './StoreButton.astro';
+import Logo from './Logo.astro';
+import { dict, localePath, type Lang } from '../i18n';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dict[lang];
+
+const levelDots = ['bg-green-400', 'bg-amber-400', 'bg-red-400'];
+const icons: Record<string, string> = {
+  journal: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  alert: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+  report: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  passport: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h6M16 10v4"/>',
+};
+const isUk = lang === 'uk';
+---
+
+<!-- ───────── Hero (variant B) ───────── -->
+<section id="hero" class="bg-night text-slate-50">
+  <Header lang={lang} dark />
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pt-16 lg:pb-24">
+    <div class="flex flex-col gap-6">
+      <p class="text-[15px] font-medium text-blue-300">{t.hero.eyebrow}</p>
+      <h1 class="text-[34px] leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl lg:text-[54px]">
+        {t.hero.title}
+      </h1>
+      <p class="max-w-xl text-lg leading-relaxed text-slate-300">{t.hero.lead}</p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <StoreButton label={t.hero.cta} variant="light" />
+        <span class="text-sm text-slate-400">{t.hero.note}</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3.5" aria-label={t.hero.disclaimer} role="img">
+      <div class="flex flex-col gap-3 rounded-2xl border border-night-line bg-night-card p-5">
+        <span class="text-[13px] text-slate-400">{t.hero.step1}</span>
+        <div class="flex flex-wrap gap-2">
+          {
+            t.hero.chips.map((chip, i) => (
+              <span
+                class:list={[
+                  'rounded-full px-3 py-2 text-sm',
+                  i === 0 ? 'bg-brand text-white' : 'border border-slate-700 text-slate-300',
+                ]}
+              >
+                {chip}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+      <div class="flex flex-col gap-3 rounded-2xl border border-night-line bg-night-card p-5">
+        <span class="text-[13px] text-slate-400">{t.hero.step2}</span>
+        <div class="flex flex-col gap-1 text-[15px]">
+          {
+            t.hero.levels.map((level, i) => (
+              <div class:list={['flex items-center gap-2.5 rounded-lg px-2.5 py-2', i === 1 && 'bg-[#1e2c52] font-semibold']}>
+                <span class:list={['size-2.5 shrink-0 rounded-full', levelDots[i]]} />
+                <span class:list={[i !== 1 && 'text-slate-300']}>{level}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 p-5 text-ink">
+        <div class="flex flex-col gap-1">
+          <span class="text-[13px] text-quiet">{t.hero.step3}</span>
+          <span class="font-semibold">{t.hero.report}</span>
+        </div>
+        <span class="rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-semibold">{t.hero.open}</span>
+      </div>
+      <p class="text-xs text-slate-400">{t.hero.disclaimer}</p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- ───────── Pains ───────── -->
+  <section class="border-b border-line bg-brand-soft">
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 sm:px-8 lg:py-20">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{t.pains.title}</h2>
+      <div class="grid gap-4 md:grid-cols-3 md:gap-5">
+        {
+          t.pains.items.map((item) => (
+            <div class="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-6 sm:p-7">
+              <span class="text-[13px] text-quiet">{item.tag}</span>
+              <p class="text-lg leading-snug font-semibold sm:text-xl">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── How it works + app screen (variant A) ───────── -->
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_auto] lg:gap-20 lg:py-24">
+    <div class="flex flex-col gap-10">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{t.how.title}</h2>
+      <ol class="flex flex-col gap-8">
+        {
+          t.how.steps.map((step, i) => (
+            <li class="flex gap-5">
+              <span class="pt-0.5 text-sm font-semibold text-brand">0{i + 1}</span>
+              <div class="flex flex-col gap-2">
+                <h3 class="text-xl font-semibold">{step.title}</h3>
+                <p class="max-w-lg leading-relaxed text-muted">{step.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="flex justify-center rounded-[28px] bg-brand-soft px-6 py-8 sm:px-12" aria-hidden="true">
+      <div class="flex h-[560px] w-[280px] flex-col overflow-hidden rounded-[44px] border-[10px] border-ink bg-white">
+        <div class="flex items-center gap-2.5 border-b border-line px-4 pt-6 pb-3">
+          <span class="flex size-10 items-center justify-center rounded-full bg-blue-100"><Logo size={24} /></span>
+          <div class="flex flex-col">
+            <span class="font-semibold">{isUk ? 'Мія' : 'Mia'}</span>
+            <span class="text-xs text-quiet">{isUk ? '14 тижнів · німецька вівчарка' : '14 weeks · German Shepherd'}</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2.5 p-3.5 text-sm">
+          <span class="text-xs font-semibold tracking-wider text-quiet uppercase">{isUk ? 'Сьогодні' : 'Today'}</span>
+          <div class="flex justify-between rounded-xl border border-line p-3"><span>{isUk ? 'Годування' : 'Breakfast'}</span><span class="font-semibold text-green-600">08:00 ✓</span></div>
+          <div class="flex justify-between rounded-xl border border-line p-3"><span>{isUk ? 'Прогулянка' : 'Walk'}</span><span class="text-quiet">{isUk ? 'мама · 12:30' : 'mom · 12:30'}</span></div>
+          <div class="flex flex-col gap-1 rounded-xl border border-brand-line bg-brand-soft p-3">
+            <span class="text-xs font-semibold text-brand-dark">{isUk ? 'Нагадування' : 'Reminder'}</span>
+            <span>{isUk ? 'Наступне щеплення через 3 дні' : 'Next vaccination in 3 days'}</span>
+          </div>
+          <span class="mt-1.5 text-xs font-semibold tracking-wider text-quiet uppercase">{isUk ? 'Швидкі дії' : 'Quick actions'}</span>
+          <div class="grid grid-cols-2 gap-2 text-[13px]">
+            <div class="rounded-xl border border-line p-2.5">{isUk ? '+ Запис' : '+ Entry'}</div>
+            <div class="rounded-xl border border-amber-300 bg-amber-50 p-2.5">{isUk ? 'Щось не так' : "Something's off"}</div>
+            <div class="rounded-xl border border-line p-2.5">{isUk ? 'Звіт лікарю' : 'Vet report'}</div>
+            <div class="rounded-xl border border-line p-2.5">{isUk ? 'Ветпаспорт' : 'Vet passport'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── Features ───────── -->
+  <section class="mx-auto flex max-w-6xl flex-col gap-8 px-5 pb-16 sm:px-8 lg:pb-24">
+    <h2 class="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">{t.features.title}</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+      {
+        t.features.items.map((f) => (
+          <div class="flex flex-col gap-3 rounded-2xl border border-line p-6 sm:p-7">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke={f.icon === 'alert' ? '#D97706' : '#2563EB'}
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={icons[f.icon]}
+            />
+            <h3 class="text-xl font-semibold">{f.title}</h3>
+            <p class="leading-relaxed text-muted">{f.text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="text-sm text-quiet">{t.features.disclaimer}</p>
+  </section>
+
+  <!-- ───────── Vet report ───────── -->
+  <section class="border-y border-line bg-brand-soft">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:py-24">
+      <div class="flex flex-col gap-4">
+        <h2 class="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">{t.report.title}</h2>
+        <p class="max-w-lg text-lg leading-relaxed text-muted">{t.report.text}</p>
+      </div>
+      <figure class="flex flex-col gap-3.5 rounded-2xl border border-line bg-white p-6 sm:p-7">
+        <div class="flex items-baseline justify-between gap-3 border-b border-line pb-3">
+          <span class="text-lg font-bold">{t.report.cardTitle}</span>
+          <span class="text-[13px] text-quiet">{t.report.period}</span>
+        </div>
+        <dl class="flex flex-col gap-3 text-[15px]">
+          {
+            t.report.rows.map(([k, v]) => (
+              <div class="flex justify-between gap-4">
+                <dt class="text-muted">{k}</dt>
+                <dd class="text-right">{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="mt-1 flex items-center justify-between">
+          <span class="rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-semibold">{t.report.export}</span>
+          <figcaption class="text-xs text-quiet">{t.report.note}</figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────── Story ───────── -->
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:py-24">
+    <!-- TODO: replace with a real photo of Mia: put it in src/assets/mia.jpg and use astro:assets <Image alt={t.story.photoAlt} /> -->
+    <div class="flex aspect-[4/3] items-center justify-center rounded-3xl border border-line bg-brand-soft" aria-hidden="true">
+      <Logo size={96} />
+    </div>
+    <div class="flex flex-col gap-4">
+      <span class="text-sm font-semibold text-brand">{t.story.eyebrow}</span>
+      <h2 class="text-3xl leading-tight font-bold tracking-tight sm:text-4xl">{t.story.title}</h2>
+      <p class="text-lg leading-relaxed text-muted">{t.story.text}</p>
+    </div>
+  </section>
+
+  <!-- ───────── FAQ ───────── -->
+  <section id="faq" class="border-t border-line bg-brand-soft">
+    <div class="mx-auto flex max-w-3xl flex-col gap-3 px-5 py-16 sm:px-8 lg:py-24">
+      <h2 class="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">{t.faq.title}</h2>
+      {
+        t.faq.items.map((item) => (
+          <details class="group rounded-2xl border border-line bg-white px-5 py-4">
+            <summary class="flex items-center justify-between gap-4 text-[17px] font-semibold">
+              {item.q}
+              <span class="text-xl text-quiet transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 leading-relaxed text-muted">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ───────── Android waitlist ───────── -->
+  <section id="android" class="mx-auto max-w-6xl px-5 pt-16 sm:px-8 lg:pt-24">
+    <div class="flex flex-col gap-6 rounded-3xl border border-line p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex max-w-md flex-col gap-2">
+        <h2 class="text-2xl font-bold tracking-tight">{t.android.title}</h2>
+        <p class="text-muted">{t.android.text}</p>
+      </div>
+      <form
+        id="android-form"
+        class="flex w-full max-w-lg flex-col gap-2"
+        novalidate
+        data-url={SUPABASE_URL}
+        data-key={SUPABASE_ANON_KEY}
+        data-lang={lang}
+        data-msg-sending={t.android.sending}
+        data-msg-success={t.android.success}
+        data-msg-error={t.android.error}
+        data-msg-invalid={t.android.invalid}
+      >
+        <div class="flex flex-col gap-2.5 sm:flex-row">
+          <label for="android-email" class="sr-only">{t.android.label}</label>
+          <input
+            id="android-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder={t.android.placeholder}
+            class="min-h-13 flex-1 rounded-xl border border-slate-300 bg-white px-4 text-base placeholder:text-quiet"
+          />
+          <button type="submit" class="min-h-13 rounded-xl bg-brand px-6 font-semibold text-white hover:bg-brand-dark disabled:opacity-60">
+            {t.android.button}
+          </button>
+        </div>
+        <p class="text-[13px] text-quiet">
+          {t.android.consent} <a class="underline underline-offset-2" href={localePath(lang, 'privacy')}>{t.android.privacyLink}</a>.
+        </p>
+        <p id="android-status" class="min-h-5 text-sm" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ───────── Final CTA ───────── -->
+  <section class="mx-auto flex max-w-6xl flex-col items-center gap-5 px-5 py-20 text-center sm:px-8 lg:py-28">
+    <h2 class="max-w-2xl text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">{t.final.title}</h2>
+    <p class="text-lg text-muted">{t.final.text}</p>
+    <StoreButton label={t.hero.cta} />
+  </section>
+</main>
+
+<Footer lang={lang} />
+
+<!-- Sticky CTA on phones, shown once the hero is scrolled past -->
+<div
+  id="sticky-cta"
+  class="fixed inset-x-0 bottom-0 z-20 flex translate-y-full items-center gap-3 border-t border-line bg-white/95 px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur transition-transform md:hidden"
+  aria-hidden="true"
+>
+  <span class="flex-1 text-[13px] text-muted">{t.sticky}</span>
+  <StoreButton label={t.nav.download} class="min-h-12 px-5 text-[15px]" />
+</div>
+
+<script>
+  // Sticky CTA
+  const hero = document.getElementById('hero');
+  const sticky = document.getElementById('sticky-cta');
+  if (hero && sticky && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      const show = !entry.isIntersecting;
+      sticky.classList.toggle('translate-y-full', !show);
+      sticky.setAttribute('aria-hidden', String(!show));
+      sticky.querySelectorAll('a').forEach((a) => (a.tabIndex = show ? 0 : -1));
+    }).observe(hero);
+  }
+
+  // Android waitlist → Supabase REST (insert-only table, see supabase/android_waitlist.sql)
+  const form = document.getElementById('android-form') as HTMLFormElement | null;
+  const status = document.getElementById('android-status');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!status) return;
+    const d = form.dataset;
+    const input = form.elements.namedItem('email') as HTMLInputElement;
+    const email = input.value.trim();
+    const say = (msg = '', ok = true) => {
+      status.textContent = msg;
+      status.className = `min-h-5 text-sm ${ok ? 'text-green-700' : 'text-red-700'}`;
+    };
+    if (!input.checkValidity() || !email) {
+      say(d.msgInvalid, false);
+      input.focus();
+      return;
+    }
+    if (!d.url || !d.key) {
+      console.warn('Supabase env vars are not set: PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY');
+      say(d.msgError, false);
+      return;
+    }
+    const button = form.querySelector('button');
+    button?.setAttribute('disabled', '');
+    say(d.msgSending);
+    status.className = 'min-h-5 text-sm text-muted';
+    try {
+      const res = await fetch(`${d.url}/rest/v1/android_waitlist`, {
+        method: 'POST',
+        headers: {
+          apikey: d.key,
+          Authorization: `Bearer ${d.key}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal',
+        },
+        body: JSON.stringify({ email, lang: d.lang }),
+      });
+      // 409 = this email is already on the list: treat as success
+      if (!res.ok && res.status !== 409) throw new Error(String(res.status));
+      form.reset();
+      say(d.msgSuccess);
+    } catch {
+      say(d.msgError, false);
+    } finally {
+      button?.removeAttribute('disabled');
+    }
+  });
+
+  // Analytics hook: clicks on any App Store link
+  document.querySelectorAll('[data-store-link]').forEach((a) =>
+    a.addEventListener('click', () => window.dispatchEvent(new CustomEvent('pawmia:store_click'))),
+  );
+</script>

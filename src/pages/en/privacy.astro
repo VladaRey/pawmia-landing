@@ -1,0 +1,38 @@
+---
+import TextPage from '../../components/TextPage.astro';
+import { CONTACT_EMAIL } from '../../config';
+---
+
+<!-- TODO: a structure, not a finished legal text. Fill in every [TODO] before the App Store release. -->
+<TextPage
+  lang="en"
+  page="privacy"
+  title="Privacy policy"
+  description="How Pawmia collects, stores and uses your data."
+  updated="Last updated: [TODO date]"
+>
+  <p>This policy explains what data the Pawmia app and the pawmia.app website collect, why, and how you can control it.</p>
+
+  <h2>Who we are</h2>
+  <p>[TODO: name or business entity, country]. Contact us: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>Account:</strong> email and password, or Sign in with Apple.</li>
+    <li><strong>Your dog's data:</strong> journal entries, weight, vaccinations, treatments, symptoms and photos that you add yourself.</li>
+    <li><strong>Android waitlist on the website:</strong> email and page language.</li>
+    <li>[TODO: analytics, crash reports — if any]</li>
+  </ul>
+
+  <h2>Why</h2>
+  <p>To make the app work: keep your dog's history, remind you about vaccinations and treatments, and build the report for your vet. Waitlist emails are used only for one message when the Android version is released.</p>
+
+  <h2>Where data is stored</h2>
+  <p>[TODO: Supabase, server region, encryption]. We do not sell your data or share it with advertisers.</p>
+
+  <h2>Your rights</h2>
+  <p>You can view, export or delete your data [TODO: how — in the app settings / by email]. To remove your email from the waitlist, write to us.</p>
+
+  <h2>Changes</h2>
+  <p>We will announce significant changes to this policy in the app or on this page.</p>
+</TextPage>

@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import { SITE_URL, APP_STORE_ID, APP_STORE_URL } from '../config';
+import { locales, localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** '' for home, or 'privacy' / 'support' */
+  page?: string;
+  /** JSON-LD for the app, only on the home page */
+  appSchema?: boolean;
+  noindex?: boolean;
+}
+
+const { lang, title, description, page = '', appSchema = false, noindex = false } = Astro.props;
+const canonical = new URL(localePath(lang, page), SITE_URL).href;
+const ukUrl = new URL(localePath('uk', page), SITE_URL).href;
+const enUrl = new URL(localePath('en', page), SITE_URL).href;
+const ogImage = new URL(lang === 'uk' ? '/og-uk.png' : '/og-en.png', SITE_URL).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Pawmia',
+  operatingSystem: 'iOS',
+  applicationCategory: 'LifestyleApplication',
+  inLanguage: ['uk', 'en'],
+  description,
+  url: canonical,
+  downloadUrl: APP_STORE_URL,
+};
+---
+
+<!doctype html>
+<html lang={locales[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="uk" href={ukUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ukUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pawmia" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locales[lang].ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#2563eb" />
+    {APP_STORE_ID && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {appSchema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

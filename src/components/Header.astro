@@ -1,0 +1,44 @@
+---
+import Logo from './Logo.astro';
+import { dict, localePath, type Lang } from '../i18n';
+import { APP_STORE_URL } from '../config';
+
+interface Props {
+  lang: Lang;
+  page?: string;
+  dark?: boolean;
+}
+const { lang, page = '', dark = false } = Astro.props;
+const t = dict[lang];
+const other: Lang = lang === 'uk' ? 'en' : 'uk';
+---
+
+<header class:list={[dark ? 'text-white' : 'border-b border-line text-ink']}>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <a href={localePath(lang)} class="flex items-center gap-2.5 no-underline" aria-label="Pawmia">
+      <Logo />
+      <span class="text-xl font-bold tracking-tight">Pawmia</span>
+    </a>
+    <nav class="flex items-center gap-3 sm:gap-5">
+      <a
+        href={localePath(other, page)}
+        hreflang={other}
+        lang={other}
+        aria-label={t.nav.langSwitchLabel}
+        class:list={[
+          'inline-flex min-h-11 items-center px-2 text-sm font-medium',
+          dark ? 'text-slate-300 hover:text-white' : 'text-muted hover:text-ink',
+        ]}>{t.nav.langSwitch}</a
+      >
+      <a
+        href={APP_STORE_URL}
+        rel="noopener"
+        data-store-link
+        class:list={[
+          'inline-flex min-h-11 items-center rounded-xl px-4 text-[15px] font-semibold',
+          dark ? 'bg-white text-night hover:bg-brand-soft' : 'bg-brand text-white hover:bg-brand-dark',
+        ]}>{t.nav.download}</a
+      >
+    </nav>
+  </div>
+</header>
