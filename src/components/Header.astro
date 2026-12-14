@@ -6,38 +6,51 @@ import { APP_STORE_URL } from '../config';
 interface Props {
   lang: Lang;
   page?: string;
-  dark?: boolean;
 }
-const { lang, page = '', dark = false } = Astro.props;
+const { lang, page = '' } = Astro.props;
 const t = dict[lang];
 const other: Lang = lang === 'uk' ? 'en' : 'uk';
+const home = localePath(lang);
+const anchor = (id: string) => (page ? `${home}#${id}` : `#${id}`);
+const links = [
+  { href: anchor('how'), label: t.nav.how },
+  { href: anchor('features'), label: t.nav.features },
+  { href: anchor('faq'), label: t.nav.faq },
+];
 ---
 
-<header class:list={[dark ? 'text-white' : 'border-b border-line text-ink']}>
+<header class:list={['text-ink', page && 'border-b border-line']}>
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-    <a href={localePath(lang)} class="flex items-center gap-2.5 no-underline" aria-label="Pawmia">
+    <a href={home} class="flex items-center gap-2.5 no-underline" aria-label="Pawmia">
       <Logo />
-      <span class="text-xl font-bold tracking-tight">Pawmia</span>
+      <span class="font-display text-[22px] font-semibold tracking-tight">Pawmia</span>
     </a>
-    <nav class="flex items-center gap-3 sm:gap-5">
+    <nav class="flex items-center gap-1 sm:gap-2">
+      <ul class="mr-2 hidden items-center gap-1 lg:flex">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} class="inline-flex min-h-11 items-center px-3 text-[15px] text-muted underline-offset-4 hover:text-ink hover:underline">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
       <a
         href={localePath(other, page)}
         hreflang={other}
         lang={other}
         aria-label={t.nav.langSwitchLabel}
-        class:list={[
-          'inline-flex min-h-11 items-center px-2 text-sm font-medium',
-          dark ? 'text-slate-300 hover:text-white' : 'text-muted hover:text-ink',
-        ]}>{t.nav.langSwitch}</a
+        class="inline-flex min-h-11 items-center px-3 text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
+        >{t.nav.langSwitch}</a
       >
       <a
         href={APP_STORE_URL}
         rel="noopener"
         data-store-link
-        class:list={[
-          'inline-flex min-h-11 items-center rounded-xl px-4 text-[15px] font-semibold',
-          dark ? 'bg-white text-night hover:bg-brand-soft' : 'bg-brand text-white hover:bg-brand-dark',
-        ]}>{t.nav.download}</a
+        class="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-[15px] font-semibold text-white transition-colors hover:bg-brand"
+        >{t.nav.download}</a
       >
     </nav>
   </div>

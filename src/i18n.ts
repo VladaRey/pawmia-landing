@@ -17,7 +17,7 @@ const uk = {
     description:
       'Застосунок для власників цуценят: журнал, ветпаспорт з нагадуваннями, підказка, що робити, коли щось не так, і звіт для ветеринара. Для iPhone.',
   },
-  nav: { download: 'Завантажити', langSwitch: 'EN', langSwitchLabel: 'English version' },
+  nav: { download: 'Завантажити', langSwitch: 'EN', langSwitchLabel: 'English version', how: 'Як це працює', features: 'Можливості', faq: 'Питання' },
   hero: {
     eyebrow: '23:40. Мія не їсть уже другий прийом.',
     title: 'Щось не так із цуценям? Ви знатимете, що робити далі',
@@ -28,9 +28,10 @@ const uk = {
     chips: ['Не їсть', 'Млявість', 'Блювання', 'Діарея', 'Інше'],
     step2: 'Крок 2 · Наскільки це терміново',
     levels: ['Спостерігати й записувати', 'Звернутися до ветеринара сьогодні', 'Негайно в клініку'],
-    step3: 'Крок 3',
+    howLink: 'Як це працює',
+    screenTitle: 'Щось не так',
+    notifTime: 'зараз',
     report: 'Звіт для лікаря готовий',
-    open: 'Відкрити',
     disclaimer: 'Приклад екрана. Pawmia не ставить діагнозів і не замінює ветеринара.',
   },
   pains: {
@@ -71,7 +72,7 @@ const uk = {
       ['Щеплення', 'дати й препарати'],
       ['Обробки від паразитів', 'дати й препарати'],
     ],
-    export: 'Експорт у PDF',
+    format: 'PDF · 1 сторінка',
     note: 'Приклад звіту',
   },
   story: {
@@ -125,7 +126,7 @@ const en: Dict = {
     description:
       "An app for new puppy owners: a daily journal, a vet passport with reminders, calm guidance when something seems wrong, and a report for your vet. For iPhone.",
   },
-  nav: { download: 'Download', langSwitch: 'УКР', langSwitchLabel: 'Українська версія' },
+  nav: { download: 'Download', langSwitch: 'УКР', langSwitchLabel: 'Українська версія', how: 'How it works', features: 'Features', faq: 'FAQ' },
   hero: {
     eyebrow: "11:40 pm. Mia hasn't eaten for two meals.",
     title: "Something's off with your puppy? You'll know what to do next",
@@ -136,9 +137,10 @@ const en: Dict = {
     chips: ['Not eating', 'Lethargy', 'Vomiting', 'Diarrhea', 'Other'],
     step2: 'Step 2 · How urgent is it',
     levels: ['Watch and keep notes', 'See a vet today', 'Go to a clinic now'],
-    step3: 'Step 3',
+    howLink: 'How it works',
+    screenTitle: "Something's off",
+    notifTime: 'now',
     report: 'Report for your vet is ready',
-    open: 'Open',
     disclaimer: 'Example screen. Pawmia does not diagnose and does not replace a vet.',
   },
   pains: {
@@ -179,7 +181,7 @@ const en: Dict = {
       ['Vaccinations', 'dates and products'],
       ['Parasite treatments', 'dates and products'],
     ],
-    export: 'Export to PDF',
+    format: 'PDF · 1 page',
     note: 'Example report',
   },
   story: {

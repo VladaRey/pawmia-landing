@@ -1,20 +1,32 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/onest';
+@import '@fontsource-variable/lora/wght.css';
+@import '@fontsource-variable/lora/wght-italic.css';
 
 @theme {
   --font-sans: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Lora Variable', Georgia, 'Times New Roman', serif;
 
+  /* Brand blue stays: it matches the app icon */
   --color-brand: #2563eb;
   --color-brand-dark: #1d4ed8;
-  --color-brand-soft: #f4f8fd;
+  --color-brand-soft: #e8f0fe;
   --color-brand-line: #bfd3fb;
-  --color-night: #0b1733;
-  --color-night-card: #111f42;
-  --color-night-line: #23345e;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-quiet: #64748b;
-  --color-line: #e2e8f0;
+
+  /* Warm base, like modern vet clinics */
+  --color-cream: #fbf7f0;
+  --color-sand: #f3ebdd;
+  --color-sand-dark: #e6d9c3;
+  --color-apricot: #f0a35e;
+  --color-apricot-soft: #fdebd6;
+  --color-apricot-dark: #9a4f1c;
+  --color-sage-soft: #e3efe6;
+  --color-navy: #142850;
+
+  --color-ink: #1b2333;
+  --color-muted: #4f5868;
+  --color-quiet: #6a7080;
+  --color-line: #e8dfd0;
 }
 
 html {
@@ -23,7 +35,14 @@ html {
 }
 
 body {
-  @apply bg-white font-sans text-ink antialiased;
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 :focus-visible {
@@ -37,6 +56,11 @@ details > summary {
 }
 details > summary::-webkit-details-marker {
   display: none;
+}
+
+/* Organic blob behind phone mockups and photos */
+.blob {
+  border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
 }
 
 @media (prefers-reduced-motion: reduce) {
