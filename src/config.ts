@@ -19,3 +19,10 @@ export const INSTAGRAM_URL = 'https://instagram.com/'; // TODO: Mia's Instagram
  */
 export const SUPABASE_URL: string = import.meta.env?.PUBLIC_SUPABASE_URL ?? '';
 export const SUPABASE_ANON_KEY: string = import.meta.env?.PUBLIC_SUPABASE_ANON_KEY ?? '';
+
+/**
+ * PostHog (EU Cloud), the same project as the app. The project token is public by design.
+ * Events from the site carry `app: 'landing'`, so they are easy to tell apart from the app's.
+ */
+export const POSTHOG_TOKEN = 'phc_AGLrAgFbrLT8yXwhHZqSJ6Wvxx5AT6FTStVWGzN3jngb';
+export const POSTHOG_HOST = 'https://eu.i.posthog.com';

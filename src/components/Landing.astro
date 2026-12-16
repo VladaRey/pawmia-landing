@@ -34,7 +34,7 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
       <h1 class="text-[44px] leading-[1.04] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[76px] lg:leading-[1.02]">{t.hero.title}</h1>
       <p class="max-w-[520px] text-lg leading-relaxed text-body lg:text-[21px]">{t.hero.lead}</p>
       <div class="flex flex-wrap gap-3">
-        <StoreButton label={t.hero.cta} />
+        <StoreButton label={t.hero.cta} location="hero" />
         <a
           href="#screens"
           class="inline-flex min-h-14 items-center rounded-full border-[1.5px] border-ink px-7 text-[17px] font-medium transition-colors hover:bg-ink hover:text-white"
@@ -92,7 +92,7 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   </div>
 
   <!-- ───────── Screens ───────── -->
-  <section id="screens" class:list={[wrap, 'scroll-mt-6 pt-12 pb-24 lg:pb-32']}>
+  <section id="screens" data-track-section="screens" class:list={[wrap, 'scroll-mt-6 pt-12 pb-24 lg:pb-32']}>
     <div class="grid justify-items-center gap-x-10 gap-y-16 md:grid-cols-3">
       <!-- 01 Journal -->
       <figure class="flex w-full max-w-[340px] flex-col gap-6">
@@ -195,7 +195,7 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   </section>
 
   <!-- ───────── Breeds: dogs from the app ───────── -->
-  <section class:list={[wrap, 'pb-24 lg:pb-32']}>
+  <section data-track-section="breeds" class:list={[wrap, 'pb-24 lg:pb-32']}>
     <div class={rule}><span>{t.breeds.title}</span><span>{t.breeds.aside}</span></div>
     <ul class="flex flex-wrap items-end justify-around gap-x-5 gap-y-10 pt-14 text-brand lg:justify-between">
       {
@@ -210,7 +210,7 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   </section>
 
   <!-- ───────── Everything inside ───────── -->
-  <section id="features" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
+  <section id="features" data-track-section="features" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
     <div class={rule}><span>{t.list.title}</span><span>{String(t.list.rows.length).padStart(2, '0')} {t.list.sections}</span></div>
     <ul>
       {
@@ -236,7 +236,7 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   </section>
 
   <!-- ───────── How it works ───────── -->
-  <section id="how" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
+  <section id="how" data-track-section="how" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
     <div class={rule}><h2 class="font-medium tracking-normal">{t.how.title}</h2><span>{t.how.aside}</span></div>
     <ol class="grid gap-10 pt-10 md:grid-cols-3">
       {
@@ -252,7 +252,7 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   </section>
 
   <!-- ───────── Story ───────── -->
-  <section class:list={[wrap, 'pb-24 lg:pb-32']}>
+  <section data-track-section="story" class:list={[wrap, 'pb-24 lg:pb-32']}>
     <div class="grid gap-6 border-t-[1.5px] border-ink pt-5 lg:grid-cols-4 lg:gap-8">
       <span class="text-[15px] font-medium lg:text-[17px]">{t.story.eyebrow}</span>
       <div class="flex flex-col gap-6 lg:col-span-3">
@@ -263,13 +263,13 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   </section>
 
   <!-- ───────── FAQ ───────── -->
-  <section id="faq" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
+  <section id="faq" data-track-section="faq" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
     <div class="grid gap-6 border-t-[1.5px] border-ink pt-5 lg:grid-cols-4 lg:gap-8">
       <h2 class="text-[15px] font-medium tracking-normal lg:text-[17px]">{t.faq.title}</h2>
       <div class="flex flex-col lg:col-span-3">
         {
-          t.faq.items.map((item) => (
-            <details class="group border-b border-rule py-5 first:pt-0">
+          t.faq.items.map((item, i) => (
+            <details data-faq-index={i + 1} class="group border-b border-rule py-5 first:pt-0">
               <summary class="flex min-h-11 items-center justify-between gap-6 text-[22px] font-medium tracking-[-0.01em]">
                 {item.q}
                 <span class="flex size-10 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink text-xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
@@ -283,7 +283,7 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   </section>
 
   <!-- ───────── Android waitlist ───────── -->
-  <section id="android" class:list={[wrap, 'pb-24 lg:pb-32']}>
+  <section id="android" data-track-section="android" class:list={[wrap, 'pb-24 lg:pb-32']}>
     <div class="grid gap-6 border-t-[1.5px] border-ink pt-5 lg:grid-cols-4 lg:gap-8">
       <span class="text-[15px] font-medium lg:text-[17px]">Android</span>
       <div class="flex flex-col gap-8 lg:col-span-3 lg:flex-row lg:items-start lg:justify-between">
@@ -328,11 +328,11 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   </section>
 
   <!-- ───────── Final CTA ───────── -->
-  <section class:list={[wrap, 'pb-8']}>
+  <section data-track-section="final" class:list={[wrap, 'pb-8']}>
     <div class="flex flex-wrap items-end justify-between gap-10 border-t-[1.5px] border-ink py-16 lg:py-20">
       <h2 class="min-w-0 flex-[1_1_560px] text-[40px] leading-[1.06] tracking-[-0.03em] lg:text-[64px] lg:leading-[1.04]">{t.final.title}</h2>
       <div class="flex flex-col items-start gap-3">
-        <StoreButton label={t.hero.cta} />
+        <StoreButton label={t.hero.cta} location="final" />
         <span class="text-[15px] text-quiet">{t.final.note}</span>
         <div class="mt-4 flex items-end gap-3 text-brand" aria-hidden="true">
           <div class="flex items-end gap-3 pb-1">
@@ -355,7 +355,7 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
   aria-hidden="true"
 >
   <span class="flex-1 text-[13px] text-muted">{t.sticky}</span>
-  <StoreButton label={t.nav.download} class="min-h-12 px-5 text-[15px]" />
+  <StoreButton label={t.nav.download} location="sticky" class="min-h-12 px-5 text-[15px]" />
 </div>
 
 <script>
@@ -380,18 +380,21 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
     const d = form.dataset;
     const input = form.elements.namedItem('email') as HTMLInputElement;
     const email = input.value.trim();
+    const report = (result: string) => window.dispatchEvent(new CustomEvent('pawmia:waitlist', { detail: result }));
     const say = (msg = '', ok = true) => {
       status.textContent = msg;
       status.className = `min-h-5 pl-2 text-sm ${ok ? 'text-green-700' : 'text-red-700'}`;
     };
     if (!input.checkValidity() || !email) {
       say(d.msgInvalid, false);
+      report('invalid');
       input.focus();
       return;
     }
     if (!d.url || !d.key) {
       console.warn('Supabase env vars are not set: PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY');
       say(d.msgError, false);
+      report('not_configured');
       return;
     }
     const button = form.querySelector('button');
@@ -413,15 +416,13 @@ const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink p
       if (!res.ok && res.status !== 409) throw new Error(String(res.status));
       form.reset();
       say(d.msgSuccess);
+      report(res.status === 409 ? 'already_listed' : 'joined');
     } catch {
       say(d.msgError, false);
+      report('error');
     } finally {
       button?.removeAttribute('disabled');
     }
   });
 
-  // Analytics hook: clicks on any App Store link
-  document.querySelectorAll('[data-store-link]').forEach((a) =>
-    a.addEventListener('click', () => window.dispatchEvent(new CustomEvent('pawmia:store_click'))),
-  );
 </script>

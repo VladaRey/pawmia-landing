@@ -7,8 +7,10 @@ interface Props {
   label: string;
   variant?: 'light' | 'dark' | 'outline';
   class?: string;
+  /** Where the button sits, for analytics: hero, final, sticky… */
+  location?: string;
 }
-const { label, variant = 'dark', class: extra = '' } = Astro.props;
+const { label, variant = 'dark', class: extra = '', location } = Astro.props;
 const styles = {
   dark: 'bg-brand text-white hover:bg-brand-dark',
   light: 'bg-white text-ink hover:bg-brand-soft',
@@ -20,6 +22,7 @@ const styles = {
   href={APP_STORE_URL}
   rel="noopener"
   data-store-link
+  data-store-location={location}
   class:list={[
     'inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-full px-7 text-[17px] font-semibold whitespace-nowrap transition-colors',
     styles,

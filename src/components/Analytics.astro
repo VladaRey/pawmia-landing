@@ -1,0 +1,77 @@
+---
+// PostHog web analytics for the landing. Only in production builds (not in `astro dev`).
+//
+// Privacy, as in the app: no cookies or localStorage (in-memory persistence, so no consent banner
+// is needed), no autocapture, no session replay, IP discarded in the project settings, no person
+// profiles. Events carry only enums: which button, which section, which question.
+import { POSTHOG_HOST, POSTHOG_TOKEN } from '../config';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const enabled = import.meta.env.PROD && !!POSTHOG_TOKEN;
+---
+
+{
+  enabled && (
+    <script is:inline type="application/json" id="ph-config" set:html={JSON.stringify({ token: POSTHOG_TOKEN, host: POSTHOG_HOST, lang })} />
+  )
+}
+
+<script>
+  import posthog from 'posthog-js';
+
+  const el = document.getElementById('ph-config');
+  if (el) {
+    const { token, host, lang } = JSON.parse(el.textContent || '{}');
+    posthog.init(token, {
+      api_host: host,
+      persistence: 'memory',
+      person_profiles: 'identified_only',
+      autocapture: false,
+      capture_pageview: true,
+      capture_pageleave: true,
+      disable_session_recording: true,
+      disable_surveys: true,
+    });
+    posthog.register({ app: 'landing', lang, page: location.pathname });
+
+    // App Store links: which one was clicked
+    document.querySelectorAll<HTMLElement>('[data-store-link]').forEach((a) =>
+      a.addEventListener('click', () => posthog.capture('store_click', { location: a.dataset.storeLocation ?? 'other' })),
+    );
+
+    // How far people scroll: each section once per visit
+    const seen = new Set<string>();
+    const sections = document.querySelectorAll<HTMLElement>('[data-track-section]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            const name = (e.target as HTMLElement).dataset.trackSection!;
+            if (e.isIntersecting && !seen.has(name)) {
+              seen.add(name);
+              posthog.capture('section_viewed', { section: name });
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.35 },
+      );
+      sections.forEach((s) => io.observe(s));
+    }
+
+    // FAQ: which questions get opened (by position, not the text)
+    document.querySelectorAll<HTMLDetailsElement>('[data-faq-index]').forEach((d) =>
+      d.addEventListener('toggle', () => {
+        if (d.open) posthog.capture('faq_opened', { question: Number(d.dataset.faqIndex) });
+      }),
+    );
+
+    // Android waitlist results, fired by the form script in Landing.astro
+    window.addEventListener('pawmia:waitlist', (e) =>
+      posthog.capture('android_waitlist_submitted', { result: (e as CustomEvent<string>).detail }),
+    );
+  }
+</script>

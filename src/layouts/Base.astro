@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import { SITE_URL, APP_STORE_ID, APP_STORE_URL } from '../config';
 import { asset, locales, localePath, type Lang } from '../i18n';
 
@@ -68,5 +69,6 @@ const schema = {
   </head>
   <body>
     <slot />
+    <Analytics lang={lang} />
   </body>
 </html>
