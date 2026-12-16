@@ -5,9 +5,15 @@ export const locales: Record<Lang, { htmlLang: string; ogLocale: string; path: s
   en: { htmlLang: 'en', ogLocale: 'en_US', path: '/en/' },
 };
 
+/** Site base path without the trailing slash: '' on the real domain, '/pawmia-landing' on GitHub Pages. */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** A file in public/, with the base path in front. */
+export const asset = (file: string) => `${BASE}/${file.replace(/^\//, '')}`;
+
 /** Path of the same page in the other language. `page` is '' for home, 'privacy', 'support'. */
 export function localePath(lang: Lang, page = ''): string {
-  const base = locales[lang].path;
+  const base = BASE + locales[lang].path;
   return page ? `${base}${page}/` : base;
 }
 

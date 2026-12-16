@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE_URL, APP_STORE_ID, APP_STORE_URL } from '../config';
-import { locales, localePath, type Lang } from '../i18n';
+import { asset, locales, localePath, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -15,10 +15,11 @@ interface Props {
 }
 
 const { lang, title, description, page = '', appSchema = false, noindex = false } = Astro.props;
-const canonical = new URL(localePath(lang, page), SITE_URL).href;
-const ukUrl = new URL(localePath('uk', page), SITE_URL).href;
-const enUrl = new URL(localePath('en', page), SITE_URL).href;
-const ogImage = new URL(lang === 'uk' ? '/og-uk.png' : '/og-en.png', SITE_URL).href;
+const site = Astro.site ?? SITE_URL;
+const canonical = new URL(localePath(lang, page), site).href;
+const ukUrl = new URL(localePath('uk', page), site).href;
+const enUrl = new URL(localePath('en', page), site).href;
+const ogImage = new URL(asset(lang === 'uk' ? 'og-uk.png' : 'og-en.png'), site).href;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -57,11 +58,11 @@ const schema = {
     <meta property="og:locale" content={locales[lang].ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <meta name="theme-color" content="#fbfbfa" />
     {APP_STORE_ID && <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />}
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href={asset('sitemap-index.xml')} />
 
     {appSchema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
