@@ -1,17 +1,22 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/onest';
-@import '@fontsource-variable/lora/wght.css';
-@import '@fontsource-variable/lora/wght-italic.css';
 
 @theme {
   --font-sans: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Lora Variable', Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-sans);
 
   /* Brand blue stays: it matches the app icon */
   --color-brand: #2563eb;
   --color-brand-dark: #1d4ed8;
   --color-brand-soft: #e8f0fe;
   --color-brand-line: #bfd3fb;
+  /* Brand blue mixed with 74% white: the light half of the paw blobs */
+  --color-brand-tint: #c6d6fa;
+
+  /* Editorial base: near-white paper, thin rules */
+  --color-paper: #fbfbfa;
+  --color-rule: #d9dae0;
+  --color-body: #3a3a3a;
 
   /* Warm base, like modern vet clinics */
   --color-cream: #fbf7f0;
@@ -35,14 +40,14 @@ html {
 }
 
 body {
-  @apply bg-cream font-sans text-ink antialiased;
+  @apply bg-paper font-sans text-ink antialiased;
 }
 
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 :focus-visible {

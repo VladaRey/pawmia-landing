@@ -2,13 +2,16 @@
 // Static iPhone frame for app screenshots. Content is decorative: the parent sets role="img" + aria-label.
 interface Props {
   class?: string;
+  size?: 'md' | 'lg';
 }
-const { class: extra = '' } = Astro.props;
+const { class: extra = '', size = 'md' } = Astro.props;
+const dims = size === 'lg' ? 'h-[580px] w-[300px]' : 'h-[500px] w-[268px]';
 ---
 
 <div
   class:list={[
-    'relative flex h-[500px] w-[268px] flex-col overflow-hidden rounded-[46px] border-[9px] border-ink bg-white shadow-[0_30px_60px_-20px_rgb(20_40_80/0.35)] select-none',
+    'relative flex flex-col overflow-hidden rounded-[46px] border-[9px] border-ink bg-white shadow-[0_30px_60px_-20px_rgb(20_40_80/0.35)] select-none',
+    dims,
     extra,
   ]}
 >

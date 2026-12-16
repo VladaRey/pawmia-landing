@@ -6,21 +6,26 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const t = dict[lang].footer;
+const f = dict[lang].footer;
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-line pb-20 md:pb-0">
-  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-quiet sm:flex-row sm:items-center sm:justify-between sm:px-8">
-    <div class="flex flex-col gap-1">
-      <span>© {year} {t.rights}</span>
-      <span>{t.disclaimer}</span>
+<footer class="pb-20 md:pb-0">
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-10">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-4 border-t border-rule pt-5 pb-10 text-[15px] leading-normal font-medium sm:grid-cols-2 lg:grid-cols-4 lg:text-[17px]">
+      <div class="flex flex-col">
+        <span>© {year} {f.rights}</span>
+        <span class="text-body">{f.city}</span>
+      </div>
+      <div class="flex flex-col">
+        <a class="underline-offset-4 hover:underline" href={localePath(lang, 'privacy')}>{f.privacy}</a>
+        <a class="underline-offset-4 hover:underline" href={localePath(lang, 'support')}>{f.support}</a>
+      </div>
+      <div class="flex flex-col">
+        <a class="underline-offset-4 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        <a class="underline-offset-4 hover:underline" href={INSTAGRAM_URL} rel="noopener">Instagram</a>
+      </div>
+      <p class="text-body lg:text-right">{f.disclaimer}</p>
     </div>
-    <nav class="flex flex-wrap gap-x-5 gap-y-2">
-      <a class="text-muted underline-offset-4 hover:underline" href={localePath(lang, 'privacy')}>{t.privacy}</a>
-      <a class="text-muted underline-offset-4 hover:underline" href={localePath(lang, 'support')}>{t.support}</a>
-      <a class="text-muted underline-offset-4 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      <a class="text-muted underline-offset-4 hover:underline" href={INSTAGRAM_URL} rel="noopener">Instagram</a>
-    </nav>
   </div>
 </footer>

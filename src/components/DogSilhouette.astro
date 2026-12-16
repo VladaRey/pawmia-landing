@@ -1,0 +1,29 @@
+---
+// Decorative line-drawn dog, the same drawings as in the app. Hidden from screen readers.
+import { silhouettes, type SilhouetteKind } from '../silhouettes';
+
+interface Props {
+  kind: SilhouetteKind;
+  /** Pixels per drawing unit: the same scale keeps breeds in proportion to each other. */
+  scale?: number;
+  /** Visual line width in px, whatever the size. */
+  strokeWidth?: number;
+  class?: string;
+}
+const { kind, scale = 1, strokeWidth = 1.8, class: extra = '' } = Astro.props;
+const d = silhouettes[kind];
+---
+
+<svg
+  aria-hidden="true"
+  width={Math.round(d.w * scale)}
+  height={Math.round(d.h * scale)}
+  viewBox={`0 0 ${d.w} ${d.h}`}
+  fill="none"
+  stroke="currentColor"
+  stroke-width={(strokeWidth / scale).toFixed(2)}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={['block h-auto max-w-full', extra]}
+  set:html={d.body}
+/>

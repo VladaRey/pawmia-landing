@@ -1,0 +1,32 @@
+---
+// Watercolour-like blob: solid brand blue on the left, fading into the soft tint on the right.
+interface Props {
+  class?: string;
+  /** border-radius for the organic shape */
+  shape?: string;
+  /** where the blue ends and the tint begins, in % */
+  split?: [number, number];
+  white?: boolean;
+  solid?: boolean;
+}
+const {
+  class: extra = '',
+  shape = '50% 50% 50% 50% / 55% 55% 45% 45%',
+  split = [46, 64],
+  white = false,
+  solid = false,
+} = Astro.props;
+const background = white
+  ? '#fff'
+  : solid
+    ? 'var(--color-brand)'
+    : `linear-gradient(90deg, var(--color-brand) 0 ${split[0]}%, var(--color-brand-tint) ${split[1]}% 100%)`;
+---
+
+<div
+  aria-hidden="true"
+  class:list={[white && 'shadow-[inset_0_0_0_1.5px_#E2E4EA]', extra]}
+  style={`border-radius: ${shape}; background: ${background}`}
+>
+  <slot />
+</div>

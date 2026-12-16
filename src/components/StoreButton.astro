@@ -5,14 +5,15 @@ import { APP_STORE_URL } from '../config';
 
 interface Props {
   label: string;
-  variant?: 'light' | 'dark';
+  variant?: 'light' | 'dark' | 'outline';
   class?: string;
 }
 const { label, variant = 'dark', class: extra = '' } = Astro.props;
-const styles =
-  variant === 'dark'
-    ? 'bg-ink text-white hover:bg-brand'
-    : 'bg-white text-ink hover:bg-cream';
+const styles = {
+  dark: 'bg-brand text-white hover:bg-brand-dark',
+  light: 'bg-white text-ink hover:bg-brand-soft',
+  outline: 'border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white',
+}[variant];
 ---
 
 <a
@@ -20,7 +21,7 @@ const styles =
   rel="noopener"
   data-store-link
   class:list={[
-    'inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-full px-7 text-base font-semibold whitespace-nowrap shadow-[0_8px_24px_-10px_rgb(27_35_51/0.45)] transition-colors',
+    'inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-full px-7 text-[17px] font-semibold whitespace-nowrap transition-colors',
     styles,
     extra,
   ]}
