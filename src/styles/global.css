@@ -83,6 +83,47 @@ details > summary::-webkit-details-marker {
   background: linear-gradient(160deg, var(--color-brand-soft), rgb(232 240 254 / 0.35));
 }
 
+/* Scenes: the styles below are the final state, `.will-play` is the state before playing.
+   --d is the delay of one part. */
+.pop {
+  transition:
+    opacity 0.6s ease var(--d, 0s),
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+.will-play .pop,
+.will-play.pop {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.draw path {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.2s ease-in-out var(--d, 0s);
+}
+.will-play .draw path {
+  stroke-dashoffset: 1;
+}
+/* Round caps would leave dots where the lines start */
+.draw {
+  transition: opacity 0.2s linear var(--d, 0s);
+}
+.will-play .draw {
+  opacity: 0;
+}
+.grow-x {
+  transform-origin: left;
+  transition: transform 2.4s ease-in-out;
+}
+.will-play .grow-x {
+  transform: scaleX(0);
+}
+.grow-y {
+  transform-origin: bottom;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+.will-play .grow-y {
+  transform: scaleY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -9,8 +9,10 @@ interface Props {
   /** Visual line width in px, whatever the size. */
   strokeWidth?: number;
   class?: string;
+  /** The outline draws itself when its [data-animate] parent comes into view. */
+  draw?: boolean;
 }
-const { kind, scale = 1, strokeWidth = 1.8, class: extra = '' } = Astro.props;
+const { kind, scale = 1, strokeWidth = 1.8, draw = false, class: extra = '' } = Astro.props;
 const d = silhouettes[kind];
 ---
 
@@ -24,6 +26,6 @@ const d = silhouettes[kind];
   stroke-width={(strokeWidth / scale).toFixed(2)}
   stroke-linecap="round"
   stroke-linejoin="round"
-  class:list={['block h-auto max-w-full', extra]}
-  set:html={d.body}
+  class:list={['block h-auto max-w-full', draw && 'draw', extra]}
+  set:html={draw ? d.body.replaceAll('<path ', '<path pathLength="1" ') : d.body}
 />

@@ -4,6 +4,8 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import StoreButton from './StoreButton.astro';
 import Phone, { type ScreenName } from './Phone.astro';
+import Extras from './Extras.astro';
+import HowItWorks from './HowItWorks.astro';
 import ScreenCard, { type ScreenCardName } from './ScreenCard.astro';
 import FeatureCopy from './FeatureCopy.astro';
 import DogSilhouette from './DogSilhouette.astro';
@@ -109,33 +111,14 @@ const h2 = 'text-[34px] leading-[1.1] text-balance lg:text-5xl';
   <!-- ───────── Good to know ───────── -->
   <section data-track-section="extras" class:list={[wrap, gap]}>
     <h2 class={h2}>{t.extras.title}</h2>
-    <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        t.extras.items.map((x) => (
-          <div class="flex flex-col gap-2 border-t-[1.5px] border-ink pt-4">
-            <dt class="text-xl font-medium">{x.title}</dt>
-            <dd class="leading-relaxed text-body">{x.text}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    <p class="mt-12 max-w-3xl rounded-2xl bg-brand-soft p-5 leading-relaxed">{t.disclaimer}</p>
+    <Extras lang={lang} />
+    <p class="mt-8 max-w-3xl leading-relaxed text-body">{t.disclaimer}</p>
   </section>
 
   <!-- ───────── How it works ───────── -->
   <section id="how" data-track-section="how" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
     <h2 class={h2}>{t.how.title}</h2>
-    <ol class="grid gap-10 pt-10 md:grid-cols-3">
-      {
-        t.how.steps.map((step, i) => (
-          <li class="flex flex-col gap-3.5">
-            <span class="text-6xl leading-none font-medium text-brand">{i + 1}</span>
-            <h3 class="text-[26px] font-medium">{step.title}</h3>
-            <p class="text-lg leading-relaxed text-body">{step.text}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <HowItWorks lang={lang} />
   </section>
 
   <!-- ───────── Story ───────── -->
@@ -245,6 +228,25 @@ const h2 = 'text-[34px] leading-[1.1] text-balance lg:text-5xl';
 </div>
 
 <script>
+  // Small scenes play once when they come into view. Without JS or with reduced motion they are
+  // simply shown in their final state.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.remove('will-play');
+          io.unobserve(e.target);
+        }),
+      { rootMargin: '0px 0px -20% 0px' },
+    );
+    document.querySelectorAll('[data-animate]').forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('will-play');
+      io.observe(el);
+    });
+  }
+
   // Sticky CTA
   const hero = document.getElementById('hero');
   const sticky = document.getElementById('sticky-cta');

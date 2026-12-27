@@ -86,20 +86,31 @@ const uk = {
   },
   extras: {
     title: 'Також варто знати',
+    hello: ['Привіт!', 'Hello!'],
     items: [
-      { title: 'Можна без акаунта', text: 'Почніть одразу. Дані будуть на телефоні, а акаунт створите, коли захочете.' },
-      { title: 'Працює без інтернету', text: 'Записи журналу збережуться на телефоні й надішлються, коли з’явиться зв’язок.' },
-      { title: 'Ваша клініка поруч', text: 'Збережіть телефон і чат свого лікаря, щоб не шукати їх у поспіху.' },
-      { title: 'Дві мови', text: 'Застосунок і звіт для лікаря доступні українською та англійською.' },
+      { title: 'Без акаунта', text: 'Відкрили — і почали.' },
+      { title: 'Без інтернету', text: 'Записи журналу не загубляться.' },
+      { title: 'Ваша клініка', text: 'Телефон лікаря завжди поруч.' },
+      { title: 'Дві мови', text: 'І в застосунку, і у звіті.' },
     ],
   },
   disclaimer: 'Pawmia не ставить діагнозів і не замінює ветеринара. У невідкладних випадках одразу їдьте до клініки.',
   how: {
     title: 'Як це працює',
+    /** Texts inside the small animated scenes */
+    demo: {
+      dog: 'Мія',
+      report: 'Звіт',
+      entries: [
+        ['Вага', '9,2 кг'],
+        ['Сніданок', 'усе'],
+        ['Щеплення', 'зроблено'],
+      ],
+    },
     steps: [
-      { title: 'Створіть профіль', text: 'Цуценя вже вдома чи ще в дорозі — Pawmia почне з того, що потрібно зараз.' },
-      { title: 'Додавайте записи', text: 'Внесіть щеплення, які вже є, а вагу, їжу й зміни в поведінці записуйте, коли є що.' },
-      { title: 'Покажіть лікарю', text: 'Відкрийте головне на екрані під час прийому або надішліть PDF заздалегідь.' },
+      { title: 'Познайомте', text: 'Ім’я, порода, вік.' },
+      { title: 'Записуйте', text: 'Кілька дотиків, коли є що.' },
+      { title: 'Покажіть лікарю', text: 'На екрані або у PDF.' },
     ],
   },
   story: {
@@ -216,20 +227,30 @@ const en: Dict = {
   },
   extras: {
     title: 'Also good to know',
+    hello: ['Hello!', 'Привіт!'],
     items: [
-      { title: 'No account needed', text: 'Start right away. Your data stays on the phone, and you can create an account whenever you like.' },
-      { title: 'Works offline', text: 'Journal entries are saved on the phone and sent when you are back online.' },
-      { title: 'Your clinic at hand', text: "Save your vet's phone and chat so you don't have to look for them in a hurry." },
-      { title: 'Two languages', text: 'The app and the vet report are available in English and Ukrainian.' },
+      { title: 'No account', text: 'Open it and start.' },
+      { title: 'No internet', text: "Journal entries won't get lost." },
+      { title: 'Your clinic', text: "Your vet's number is always at hand." },
+      { title: 'Two languages', text: 'In the app and in the report.' },
     ],
   },
   disclaimer: 'Pawmia does not diagnose and does not replace a vet. In an emergency, go to a clinic right away.',
   how: {
     title: 'How it works',
+    demo: {
+      dog: 'Mia',
+      report: 'Report',
+      entries: [
+        ['Weight', '9.2 kg'],
+        ['Breakfast', 'all eaten'],
+        ['Vaccination', 'done'],
+      ],
+    },
     steps: [
-      { title: 'Create a profile', text: 'Whether your puppy is home or still on the way, Pawmia starts with what you need now.' },
-      { title: 'Add entries', text: 'Enter the vaccinations you already have, then log weight, food and behaviour changes when there is something to note.' },
-      { title: 'Show your vet', text: 'Open the essentials on the screen during the visit, or send a PDF in advance.' },
+      { title: 'Say hello', text: 'Name, breed, age.' },
+      { title: 'Keep notes', text: 'A few taps when there is something to note.' },
+      { title: 'Show your vet', text: 'On the screen or as a PDF.' },
     ],
   },
   story: {
