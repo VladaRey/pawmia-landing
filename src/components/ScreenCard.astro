@@ -1,0 +1,23 @@
+---
+// One card cut out of a real app screenshot and enlarged (src/assets/fragments/<lang>/<name>.webp).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Lang } from '../i18n';
+
+export type ScreenCardName = 'journal' | 'feeding' | 'passport';
+
+interface Props {
+  lang: Lang;
+  name: ScreenCardName;
+  alt: string;
+  class?: string;
+}
+const { lang, name, alt, class: extra = '' } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/fragments/*/*.webp', { eager: true });
+const file = files[`../assets/fragments/${lang}/${name}.webp`];
+if (!file) throw new Error(`No fragment: ${lang}/${name}`);
+---
+
+<div class:list={['w-full max-w-[460px] overflow-hidden rounded-[22px] bg-white shadow-[0_24px_50px_-16px_rgb(20_40_80/0.28)] ring-1 ring-ink/5', extra]}>
+  <Image src={file.default} alt={alt} widths={[460, 920, 1080]} sizes="(min-width: 540px) 460px, 90vw" loading="lazy" class="block h-auto w-full" />
+</div>
