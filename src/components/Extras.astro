@@ -6,12 +6,13 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const { items, hello } = dict[lang].extras;
-// Same order as `items`: no account, offline, clinic, languages (drawn as speech bubbles).
+const { items } = dict[lang].extras;
+// Same order as `items`: account, offline, clinic, documents.
 const icons = [
   ['M17 5h14a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z', 'M18.5 24.5 22.5 28.5 30 20.5'],
   ['M6 19a26 26 0 0 1 36 0', 'M12.5 26a17 17 0 0 1 23 0', 'M19 33a8 8 0 0 1 10 0', 'M9 41 39 9'],
   ['M16 7H10a4 4 0 0 0-4 4c0 17 14 31 31 31a4 4 0 0 0 4-4v-6l-9-4-4 4c-5-2-10-7-12-12l4-4Z', 'M29 7a12 12 0 0 1 12 12', 'M29 14a5 5 0 0 1 5 5'],
+  ['M28 5H13a4 4 0 0 0-4 4v30a4 4 0 0 0 4 4h22a4 4 0 0 0 4-4V16L28 5Z', 'M28 5v11h11', 'M17 25h14', 'M17 33h9'],
 ];
 ---
 
@@ -20,16 +21,9 @@ const icons = [
     items.map((x, i) => (
       <li data-animate class="pop flex flex-col rounded-[28px] border border-rule bg-white p-6" style={`--d: ${i * 0.12}s`}>
         <div class="flex h-20 items-start text-brand" aria-hidden="true">
-          {icons[i] ? (
-            <svg class="draw" style={`--d: ${0.35 + i * 0.2}s`} width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              {icons[i].map((d) => <path pathLength="1" d={d} />)}
-            </svg>
-          ) : (
-            <div class="flex flex-col gap-1.5 text-[15px] font-medium">
-              <span class="pop self-start rounded-2xl rounded-bl-sm bg-brand px-3 py-1.5 text-white" style="--d: 0.9s">{hello[0]}</span>
-              <span class="pop ml-7 self-start rounded-2xl rounded-br-sm bg-brand-soft px-3 py-1.5" style="--d: 1.3s">{hello[1]}</span>
-            </div>
-          )}
+          <svg class="draw" style={`--d: ${0.35 + i * 0.2}s`} width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            {icons[i].map((d) => <path pathLength="1" d={d} />)}
+          </svg>
         </div>
         <h3 class="mt-4 text-xl font-medium">{x.title}</h3>
         <p class="mt-1 leading-relaxed text-body">{x.text}</p>

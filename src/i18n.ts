@@ -86,12 +86,11 @@ const uk = {
   },
   extras: {
     title: 'Також варто знати',
-    hello: ['Привіт!', 'Hello!'],
     items: [
-      { title: 'Без акаунта', text: 'Відкрили — і почали.' },
+      { title: 'Почати можна без акаунта', text: 'Тоді дані лише на цьому телефоні. Щоб їх не втратити, створіть акаунт.' },
       { title: 'Без інтернету', text: 'Записи журналу не загубляться.' },
       { title: 'Ваша клініка', text: 'Телефон лікаря завжди поруч.' },
-      { title: 'Дві мови', text: 'І в застосунку, і у звіті.' },
+      { title: 'Документи під рукою', text: 'Аналізи, виписки й фото паперового паспорта.' },
     ],
   },
   disclaimer: 'Pawmia не ставить діагнозів і не замінює ветеринара. У невідкладних випадках одразу їдьте до клініки.',
@@ -227,12 +226,11 @@ const en: Dict = {
   },
   extras: {
     title: 'Also good to know',
-    hello: ['Hello!', 'Привіт!'],
     items: [
-      { title: 'No account', text: 'Open it and start.' },
+      { title: 'Start without an account', text: 'Your data is then only on this phone. Create an account to keep it safe.' },
       { title: 'No internet', text: "Journal entries won't get lost." },
       { title: 'Your clinic', text: "Your vet's number is always at hand." },
-      { title: 'Two languages', text: 'In the app and in the report.' },
+      { title: 'Documents at hand', text: 'Test results, vet records and photos of the paper passport.' },
     ],
   },
   disclaimer: 'Pawmia does not diagnose and does not replace a vet. In an emergency, go to a clinic right away.',
