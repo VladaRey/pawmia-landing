@@ -1,248 +1,98 @@
 ---
-// Editorial "poster" landing (design variant A2): typographic columns, paw blobs, app screens,
-// line-drawn dogs from the app.
+// Landing: what the app does, shown on real screenshots of the app (sample data, both languages).
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import StoreButton from './StoreButton.astro';
-import Logo from './Logo.astro';
-import Phone from './Phone.astro';
-import PawBlob from './PawBlob.astro';
+import Phone, { type ScreenName } from './Phone.astro';
 import DogSilhouette from './DogSilhouette.astro';
 import { dict, localePath, type Lang } from '../i18n';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config';
-import type { SilhouetteKind } from '../silhouettes';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = dict[lang];
-const s = t.screens;
-const pad = (i: number) => String(i + 1).padStart(2, '0');
-const breeds = Object.entries(t.breeds.names) as [SilhouetteKind, string][];
-const wrap = 'mx-auto max-w-[1440px] px-5 sm:px-10';
-const rule = 'flex flex-wrap justify-between gap-4 border-b-[1.5px] border-ink pb-5 text-[15px] font-medium lg:text-[17px]';
+const wrap = 'mx-auto max-w-[1200px] px-5 sm:px-10';
+const gap = 'pb-24 lg:pb-32';
+const h2 = 'text-[34px] leading-[1.1] text-balance lg:text-5xl';
 ---
 
 <div class="overflow-x-clip">
-<section id="hero">
-  <Header lang={lang} />
+<Header lang={lang} />
 
+<main>
   <!-- ───────── Hero ───────── -->
-  <div class:list={[wrap, 'flex flex-wrap items-center gap-12 pt-10 pb-20 lg:pt-16 lg:pb-24']}>
-    <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-8">
-      <h1 class="text-[44px] leading-[1.04] tracking-[-0.03em] text-balance sm:text-6xl lg:text-[76px] lg:leading-[1.02]">{t.hero.title}</h1>
-      <p class="max-w-[520px] text-lg leading-relaxed text-body lg:text-[21px]">{t.hero.lead}</p>
+  <section id="hero" class:list={[wrap, 'grid items-center gap-14 pt-12 pb-20 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:pt-20 lg:pb-28']}>
+    <div class="flex flex-col gap-7">
+      <h1 class="text-[42px] leading-[1.06] tracking-[-0.03em] text-balance lg:text-[68px] lg:leading-[1.03]">{t.hero.title}</h1>
+      <p class="max-w-[540px] text-lg leading-relaxed text-body lg:text-xl">{t.hero.lead}</p>
       <div class="flex flex-wrap gap-3">
         <StoreButton label={t.hero.cta} location="hero" />
         <a
-          href="#screens"
+          href="#features"
           class="inline-flex min-h-14 items-center rounded-full border-[1.5px] border-ink px-7 text-[17px] font-medium transition-colors hover:bg-ink hover:text-white"
           >{t.hero.secondary}</a
         >
       </div>
       <p class="text-[15px] text-quiet">{t.hero.note}</p>
     </div>
-
-    <div class="relative flex aspect-[1/1.08] w-full min-w-0 flex-[1_1_420px] items-end justify-center pb-[3%] sm:max-w-[600px]" role="img" aria-label={t.hero.screenAria}>
-      <PawBlob class="absolute top-[14%] left-0 h-[22%] w-[20%] -rotate-[22deg]" shape="52% 48% 46% 54% / 56% 50% 50% 44%" />
-      <PawBlob class="absolute top-0 left-[14%] h-[21%] w-[19%] -rotate-[8deg]" shape="48% 52% 50% 50% / 58% 54% 46% 42%" />
-      <PawBlob class="absolute top-0 right-[12%] h-[21%] w-[19%] rotate-[8deg]" shape="52% 48% 50% 50% / 54% 58% 42% 46%" white />
-      <PawBlob class="absolute top-[14%] right-0 h-[22%] w-[20%] rotate-[22deg]" shape="50% 50% 54% 46% / 52% 56% 44% 48%" />
-      <PawBlob class="absolute inset-x-[8%] bottom-0 h-[52%]" shape="46% 54% 40% 44% / 56% 52% 48% 44%" split={[48, 66]} />
-
-      <Phone class="relative origin-bottom scale-[0.72] sm:scale-100">
-        <div class="flex items-center gap-2.5 px-4 pt-4 pb-3">
-          <span class="flex size-10 items-center justify-center rounded-full bg-brand-soft"><Logo size={24} /></span>
-          <div class="flex flex-col">
-            <span class="font-semibold">{t.hero.dog}</span>
-            <span class="text-xs text-quiet">{t.hero.dogInfo}</span>
-          </div>
-        </div>
-        <div class="flex flex-col gap-2 px-3.5 text-sm">
-          <span class="text-[11px] font-semibold tracking-wide text-quiet uppercase">{t.hero.today}</span>
-          <div class="flex justify-between rounded-xl bg-slate-50 p-3"><span>{t.hero.feeding}</span><span class="font-semibold text-brand">08:00 ✓</span></div>
-          <div class="flex justify-between rounded-xl bg-slate-50 p-3"><span>{t.hero.walk}</span><span class="text-quiet">{t.hero.walkWho}</span></div>
-          <div class="flex flex-col gap-1 rounded-xl bg-brand-soft p-3">
-            <span class="text-xs font-semibold text-brand-dark">{t.hero.reminder}</span>
-            <span>{t.hero.reminderText}</span>
-          </div>
-          <div class="flex flex-col gap-1 rounded-xl bg-slate-50 p-3">
-            <span class="text-xs font-semibold text-quiet">{t.hero.weight}</span>
-            <span>{t.hero.weightText}</span>
-          </div>
-        </div>
-      </Phone>
-    </div>
-  </div>
-</section>
-
-<main>
-  <!-- ───────── Divider: second row of columns ───────── -->
-  <div class={wrap}>
-    <div class="grid grid-cols-2 gap-x-8 gap-y-4 border-t-[1.5px] border-ink py-5 text-[15px] leading-normal font-medium lg:grid-cols-4 lg:text-[17px]">
-      {
-        t.divider.map((pair, i) => (
-          <div class:list={['flex flex-col', i === 3 && 'lg:text-right']}>
-            {pair.map((line) => <span>{line}</span>)}
-          </div>
-        ))
-      }
-    </div>
-  </div>
-
-  <!-- ───────── Screens ───────── -->
-  <section id="screens" data-track-section="screens" class:list={[wrap, 'scroll-mt-6 pt-12 pb-24 lg:pb-32']}>
-    <div class="grid justify-items-center gap-x-10 gap-y-16 md:grid-cols-3">
-      <!-- 01 Journal -->
-      <figure class="flex w-full max-w-[340px] flex-col gap-6">
-        <div class="flex justify-center" role="img" aria-label={`${s.caption}: ${s.items[0].title}`}>
-          <Phone size="lg">
-            <div class="flex items-center justify-between px-5 pt-5 pb-4">
-              <span class="text-[17px] font-semibold">{s.journal.title}</span>
-              <span class="text-xs text-quiet">{t.hero.dog}</span>
-            </div>
-            <ol class="flex flex-col px-4 text-[13px]">
-              {
-                s.journal.entries.map(([time, what, note]) => (
-                  <li class="flex gap-3 border-b border-slate-100 py-3 last:border-0">
-                    <span class="w-10 shrink-0 text-quiet tabular-nums">{time}</span>
-                    <span class="flex flex-col">
-                      <span class="font-semibold">{what}</span>
-                      <span class="text-quiet">{note}</span>
-                    </span>
-                  </li>
-                ))
-              }
-            </ol>
-            <span class="mt-auto mb-6 self-center rounded-full bg-brand px-5 py-2.5 text-[13px] font-semibold text-white">+</span>
-          </Phone>
-        </div>
-        <figcaption class="flex flex-col gap-2">
-          <span class="text-[17px] font-medium text-brand">#01</span>
-          <span class="text-[30px] leading-tight font-medium tracking-[-0.02em]">{s.items[0].title}</span>
-          <span class="text-lg leading-relaxed text-body">{s.items[0].text}</span>
-        </figcaption>
-      </figure>
-
-      <!-- 02 Vet passport -->
-      <figure class="flex w-full max-w-[340px] flex-col gap-6">
-        <div class="flex justify-center" role="img" aria-label={`${s.caption}: ${s.items[1].title}`}>
-          <Phone size="lg">
-            <div class="px-5 pt-5 pb-4 text-[17px] font-semibold">{s.passport.title}</div>
-            <div class="flex flex-col gap-2 px-4 text-[13px]">
-              <span class="text-[11px] font-semibold tracking-wide text-quiet uppercase">{s.passport.vaccines}</span>
-              {
-                s.passport.vaccineRows.map(([name, date]) => (
-                  <div class="flex justify-between rounded-xl bg-slate-50 p-3">
-                    <span>{name}</span>
-                    <span class="text-quiet tabular-nums">{date} ✓</span>
-                  </div>
-                ))
-              }
-              <div class="flex justify-between rounded-xl bg-brand-soft p-3 font-semibold">
-                <span>{s.passport.revaccination}</span>
-                <span class="text-brand-dark">{s.passport.soon}</span>
-              </div>
-              <span class="mt-3 text-[11px] font-semibold tracking-wide text-quiet uppercase">{s.passport.treatments}</span>
-              {
-                s.passport.treatmentRows.map(([name, date]) => (
-                  <div class="flex justify-between rounded-xl bg-slate-50 p-3">
-                    <span>{name}</span>
-                    <span class="text-quiet tabular-nums">{date}</span>
-                  </div>
-                ))
-              }
-            </div>
-          </Phone>
-        </div>
-        <figcaption class="flex flex-col gap-2">
-          <span class="text-[17px] font-medium text-brand">#02</span>
-          <span class="text-[30px] leading-tight font-medium tracking-[-0.02em]">{s.items[1].title}</span>
-          <span class="text-lg leading-relaxed text-body">{s.items[1].text}</span>
-        </figcaption>
-      </figure>
-
-      <!-- 03 Vet report -->
-      <figure class="flex w-full max-w-[340px] flex-col gap-6">
-        <div class="flex justify-center" role="img" aria-label={`${s.caption}: ${s.items[2].title}`}>
-          <Phone size="lg">
-            <div class="flex items-center gap-2.5 border-b-2 border-ink mx-4 pt-5 pb-3">
-              <Logo size={22} />
-              <span class="text-[15px] font-semibold">{s.report.title}</span>
-            </div>
-            <span class="px-4 pt-2 text-[11px] text-quiet">{s.report.period}</span>
-            <dl class="flex flex-col px-4 pt-1 text-[13px]">
-              {
-                s.report.rows.map(([k, v]) => (
-                  <div class="flex justify-between gap-3 border-b border-dashed border-slate-200 py-2.5 last:border-0">
-                    <dt class="text-quiet">{k}</dt>
-                    <dd class="text-right font-medium">{v}</dd>
-                  </div>
-                ))
-              }
-            </dl>
-            <span class="mx-4 mt-auto mb-6 rounded-full bg-brand py-3 text-center text-[13px] font-semibold text-white">{s.report.share}</span>
-          </Phone>
-        </div>
-        <figcaption class="flex flex-col gap-2">
-          <span class="text-[17px] font-medium text-brand">#03</span>
-          <span class="text-[30px] leading-tight font-medium tracking-[-0.02em]">{s.items[2].title}</span>
-          <span class="text-lg leading-relaxed text-body">{s.items[2].text}</span>
-        </figcaption>
-      </figure>
+    <div class="flex justify-center rounded-[40px] bg-brand-soft px-6 py-10">
+      <Phone lang={lang} screen="home" alt={t.hero.screenAlt} eager />
     </div>
   </section>
 
-  <!-- ───────── Breeds: dogs from the app ───────── -->
-  <section data-track-section="breeds" class:list={[wrap, 'pb-24 lg:pb-32']}>
-    <div class={rule}><span>{t.breeds.title}</span><span>{t.breeds.aside}</span></div>
-    <ul class="flex flex-wrap items-end justify-around gap-x-5 gap-y-10 pt-14 text-brand lg:justify-between">
+  <!-- ───────── Features, each with its screen ───────── -->
+  <section id="features" data-track-section="features" class:list={[wrap, gap, 'scroll-mt-6']}>
+    <h2 class:list={[h2, 'max-w-3xl']}>{t.features.title}</h2>
+    <div class="mt-14 flex flex-col gap-20 lg:mt-20 lg:gap-28">
       {
-        breeds.map(([kind, name]) => (
-          <li class="flex flex-col items-center gap-3.5">
-            <DogSilhouette kind={kind} scale={1.05} />
-            <span class="text-[15px] text-quiet">{name}</span>
-          </li>
+        t.features.items.map((f, i) => (
+          <article id={f.id} class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <div class:list={['flex flex-col gap-5', i % 2 === 1 && 'md:order-2']}>
+              <h3 class="text-[28px] leading-tight font-medium tracking-[-0.02em] lg:text-4xl">{f.title}</h3>
+              <p class="max-w-[480px] text-lg leading-relaxed text-body">{f.text}</p>
+              <ul class="flex max-w-[480px] flex-col">
+                {f.points.map((point) => (
+                  <li class="border-t border-rule py-3 text-[17px] leading-snug">{point}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="flex justify-center gap-4 rounded-[40px] bg-brand-soft px-5 py-10 sm:gap-6">
+              {f.screens.map((screen, n) => (
+                <Phone lang={lang} screen={screen.name as ScreenName} alt={screen.alt} class={n > 0 ? 'hidden lg:block' : ''} />
+              ))}
+            </div>
+          </article>
         ))
       }
-    </ul>
+    </div>
   </section>
 
-  <!-- ───────── Everything inside ───────── -->
-  <section id="features" data-track-section="features" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
-    <div class={rule}><span>{t.list.title}</span><span>{String(t.list.rows.length).padStart(2, '0')} {t.list.sections}</span></div>
-    <ul>
+  <!-- ───────── Good to know ───────── -->
+  <section data-track-section="extras" class:list={[wrap, gap]}>
+    <h2 class={h2}>{t.extras.title}</h2>
+    <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
       {
-        t.list.rows.map(([name, what, when], i) => (
-          <li class="grid grid-cols-[44px_minmax(0,1fr)] items-baseline gap-x-6 gap-y-1 border-b border-rule py-[18px] sm:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,0.7fr)]">
-            <span class="text-[17px] font-medium text-brand">{pad(i)}</span>
-            <h3 class="text-[22px] font-medium tracking-[-0.01em] sm:text-[26px]">{name}</h3>
-            <span class="col-start-2 text-[17px] text-body sm:col-start-auto sm:text-lg">{what}</span>
-            <span class="col-start-2 text-[15px] text-quiet sm:col-start-auto sm:text-right sm:text-[17px]">{when}</span>
-          </li>
+        t.extras.items.map((x) => (
+          <div class="flex flex-col gap-2 border-t-[1.5px] border-ink pt-4">
+            <dt class="text-xl font-medium">{x.title}</dt>
+            <dd class="leading-relaxed text-body">{x.text}</dd>
+          </div>
         ))
       }
-    </ul>
-    <p class="mt-6 max-w-3xl text-[15px] text-quiet">{t.list.disclaimer}</p>
-  </section>
-
-  <!-- ───────── Statement ───────── -->
-  <section class:list={[wrap, 'flex flex-wrap items-center gap-12 pb-24 lg:pb-32']}>
-    <PawBlob class="flex aspect-[5/4] min-w-0 flex-[0_1_420px] items-center justify-center text-white" shape="48% 52% 44% 56% / 54% 48% 52% 46%" solid>
-      <DogSilhouette kind="shepherd" scale={1.75} strokeWidth={2.6} class="w-[70%]" />
-    </PawBlob>
-    <p class="min-w-0 flex-[1_1_520px] text-[32px] leading-[1.15] font-medium tracking-[-0.02em] lg:text-5xl">{t.statement}</p>
+    </dl>
+    <p class="mt-12 max-w-3xl rounded-2xl bg-brand-soft p-5 leading-relaxed">{t.disclaimer}</p>
   </section>
 
   <!-- ───────── How it works ───────── -->
   <section id="how" data-track-section="how" class:list={[wrap, 'scroll-mt-6 pb-24 lg:pb-32']}>
-    <div class={rule}><h2 class="font-medium tracking-normal">{t.how.title}</h2><span>{t.how.aside}</span></div>
+    <h2 class={h2}>{t.how.title}</h2>
     <ol class="grid gap-10 pt-10 md:grid-cols-3">
       {
         t.how.steps.map((step, i) => (
           <li class="flex flex-col gap-3.5">
-            <span class="text-8xl leading-none font-medium text-brand">{i + 1}</span>
+            <span class="text-6xl leading-none font-medium text-brand">{i + 1}</span>
             <h3 class="text-[26px] font-medium">{step.title}</h3>
             <p class="text-lg leading-relaxed text-body">{step.text}</p>
           </li>
