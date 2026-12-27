@@ -1,0 +1,22 @@
+---
+// Title, text and (optionally) the list of points of one feature.
+interface Props {
+  title: string;
+  text: string;
+  points?: string[];
+  class?: string;
+}
+const { title, text, points = [], class: extra = '' } = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-5', extra]}>
+  <h3 class="text-[28px] leading-tight font-medium tracking-[-0.02em] text-balance lg:text-4xl">{title}</h3>
+  <p class="max-w-[520px] text-lg leading-relaxed text-body">{text}</p>
+  {
+    points.length > 0 && (
+      <ul class="flex max-w-[520px] flex-col">
+        {points.map((point) => <li class="border-t border-ink/10 py-3 text-[17px] leading-snug">{point}</li>)}
+      </ul>
+    )
+  }
+</div>

@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import StoreButton from './StoreButton.astro';
 import Phone, { type ScreenName } from './Phone.astro';
+import FeatureCopy from './FeatureCopy.astro';
 import DogSilhouette from './DogSilhouette.astro';
 import { dict, localePath, type Lang } from '../i18n';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config';
@@ -13,6 +14,10 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = dict[lang];
+const [prep, journal, feeding, passport, report] = t.features.items;
+type Feature = (typeof t.features.items)[number];
+const copy = (f: Feature) => ({ title: f.title, text: f.text });
+const screen = (f: Feature, i = 0) => ({ screen: f.screens[i].name as ScreenName, alt: f.screens[i].alt });
 const wrap = 'mx-auto max-w-[1200px] px-5 sm:px-10';
 const gap = 'pb-24 lg:pb-32';
 const h2 = 'text-[34px] leading-[1.1] text-balance lg:text-5xl';
@@ -38,7 +43,7 @@ const h2 = 'text-[34px] leading-[1.1] text-balance lg:text-5xl';
       </div>
       <p class="text-[15px] text-quiet">{t.hero.note}</p>
     </div>
-    <div class="flex justify-center phone-stage rounded-[40px] px-6 py-10">
+    <div class="flex justify-center">
       <Phone lang={lang} screen="home" alt={t.hero.screenAlt} eager />
     </div>
   </section>
@@ -46,27 +51,51 @@ const h2 = 'text-[34px] leading-[1.1] text-balance lg:text-5xl';
   <!-- ───────── Features, each with its screen ───────── -->
   <section id="features" data-track-section="features" class:list={[wrap, gap, 'scroll-mt-6']}>
     <h2 class:list={[h2, 'max-w-3xl']}>{t.features.title}</h2>
-    <div class="mt-14 flex flex-col gap-20 lg:mt-20 lg:gap-28">
-      {
-        t.features.items.map((f, i) => (
-          <article id={f.id} class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-            <div class:list={['flex flex-col gap-5', i % 2 === 1 && 'md:order-2']}>
-              <h3 class="text-[28px] leading-tight font-medium tracking-[-0.02em] lg:text-4xl">{f.title}</h3>
-              <p class="max-w-[480px] text-lg leading-relaxed text-body">{f.text}</p>
-              <ul class="flex max-w-[480px] flex-col">
-                {f.points.map((point) => (
-                  <li class="border-t border-rule py-3 text-[17px] leading-snug">{point}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="flex justify-center gap-4 phone-stage rounded-[40px] px-5 py-10 sm:gap-6">
-              {f.screens.map((screen, n) => (
-                <Phone lang={lang} screen={screen.name as ScreenName} alt={screen.alt} class={n > 0 ? 'hidden lg:block' : ''} />
-              ))}
-            </div>
-          </article>
-        ))
-      }
+    <div class="mt-14 flex flex-col gap-6 lg:mt-20">
+      <!-- Preparation: one wide panel, the phone rises from its bottom edge -->
+      <article id={prep.id} class="phone-stage grid gap-10 overflow-hidden rounded-[40px] px-6 pt-10 md:grid-cols-2 md:gap-12 md:px-12 md:pt-14 lg:px-16">
+        <FeatureCopy {...copy(prep)} points={prep.points} class="md:self-center md:pb-14" />
+        <div class="flex h-[440px] items-start justify-center md:h-[500px]">
+          <Phone lang={lang} {...screen(prep)} />
+        </div>
+      </article>
+
+      <!-- Journal and feeding: two cards side by side -->
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          [journal, feeding].map((f) => (
+            <article id={f.id} class="flex flex-col gap-10 overflow-hidden rounded-[40px] border border-rule bg-white px-6 pt-10 lg:px-12 lg:pt-12">
+              <FeatureCopy {...copy(f)} points={f.points} />
+              <div class="mt-auto flex h-[400px] items-start justify-center">
+                <Phone lang={lang} {...screen(f)} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Passport: no panel, the whole phone between the text and the points -->
+      <article id={passport.id} class="grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,1fr)_300px_minmax(0,1fr)] lg:gap-16 lg:py-20">
+        <FeatureCopy {...copy(passport)} />
+        <div class="flex justify-center">
+          <Phone lang={lang} {...screen(passport)} />
+        </div>
+        <ul class="flex flex-col">
+          {passport.points.map((point) => <li class="border-t-[1.5px] border-ink py-5 text-xl leading-snug">{point}</li>)}
+        </ul>
+      </article>
+
+      <!-- Report: text across the top, both steps of the flow below -->
+      <article id={report.id} class="phone-stage flex flex-col gap-10 overflow-hidden rounded-[40px] px-6 pt-10 md:px-12 md:pt-14 lg:px-16">
+        <FeatureCopy {...copy(report)} class="items-center self-center text-center" />
+        <ul class="grid gap-x-10 md:grid-cols-3">
+          {report.points.map((point) => <li class="border-t border-ink/10 py-4 text-[17px] leading-snug">{point}</li>)}
+        </ul>
+        <div class="flex h-[460px] items-start justify-center gap-5 md:h-[540px] md:gap-10">
+          <Phone lang={lang} {...screen(report, 1)} class="hidden sm:block" />
+          <Phone lang={lang} {...screen(report, 0)} class="sm:mt-14" />
+        </div>
+      </article>
     </div>
   </section>
 
